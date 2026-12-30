@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Click Diseño y Fotografía</title>
+<meta name="claude:search" content="Tienda online de Click Diseño y Fotografía con carrito de compras. Se eligen productos personalizados, papelería, fotografía y ropa, con talle, color y cantidad, y el pedido se manda armado por WhatsApp. Fondo blanco, estilo alegre y colorido.">
+<link rel="icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:light;--bg:#ffffff;--ink:#221a26;--soft:#6b6070;--card:#fff;--line:#efe7f1;--pink:#e94a78;--teal:#1ea596;--sun:#ffc42b;--orange:#f7a45a;--wa:#1fa855}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.stripe{height:8px;background:linear-gradient(90deg,var(--sun) 0 25%,var(--orange) 25% 50%,var(--pink) 50% 75%,var(--teal) 75%)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn svg{width:20px;height:20px;fill:currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="test" id="test" hidden>Página de prueba: precios, stock y talles de ejemplo</div>
+<div class="stripe"></div>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;text-decoration:none}
+.logo img{width:40px;height:auto}
+nav .links{display:flex;gap:18px;font-weight:700}
+nav .links a{text-decoration:none}
+nav .links{margin-left:auto}.logo i{font-style:normal}
+.cartb{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 16px Nunito,sans-serif;cursor:pointer}
+.cartb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cartb b{background:var(--pink);min-width:24px;padding:0 7px;border-radius:12px;font-size:14px;line-height:24px;text-align:center}
+.test{background:var(--sun);color:#221a26;text-align:center;padding:8px 16px;font-weight:700;font-size:14px}
+@media(max-width:700px){nav .links{display:none}}@media(max-width:480px){.logo i{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="icono.png" alt=""><span>Click<i> Diseño y Fotografía</i></span></a>
+  <div class="links"><a href="#servicios">Servicios</a><a href="#catalogo">Catálogo</a><a href="#contacto">Contacto</a></div>
+  <button class="cartb" id="open" type="button"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.4L20 7H6"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg>Carrito <b id="count">0</b></button>
+</div></nav>
+
+<style>
+.hero{color:#1d1a1f;background:#fff radial-gradient(40% 55% at 0% 10%,#f9b8cd 0,transparent 70%),radial-gradient(35% 50% at 0% 85%,#a7e3da 0,transparent 70%),radial-gradient(40% 50% at 100% 0%,#bdeee6 0,transparent 70%),radial-gradient(35% 40% at 55% 100%,#ffe39a 0,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-block:44px}
+.brand{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand img{width:clamp(110px,16vw,170px);height:auto}
+.brand h1{font-size:clamp(46px,7vw,76px);font-weight:700}
+.brand h1 small{display:block;font-size:.42em;font-weight:600;margin-top:6px}
+.badge{display:inline-block;margin:22px 0 10px;background:var(--teal);color:#fff;font:600 22px Fredoka,sans-serif;padding:8px 22px;border-radius:12px;transform:rotate(-1.5deg)}
+.hero p{font-size:18px;max-width:30em;margin:10px 0 24px}
+.collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.collage img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;border:5px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.collage img:nth-child(1){transform:rotate(-3deg)}.collage img:nth-child(2){transform:rotate(2deg) translateY(16px)}
+.collage img:nth-child(3){transform:rotate(2deg)}.collage img:nth-child(4){transform:rotate(-2deg) translateY(16px)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:30px}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="brand"><img src="logo.png" alt="Logo de Click"><h1>Click<small>Diseño y Fotografía</small></h1></div>
+    <span class="badge">Diseñador gráfico</span>
+    <p>Estampamos todo tipo de productos y hacemos fotografía de eventos en general. Contanos tu idea y la hacemos realidad.</p>
+    <a class="btn" href="https://wa.me/59898762649" data-wa="Hola! Vi la tienda de Click y quiero consultar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Escribinos por WhatsApp</a>
+  </div>
+  <div class="collage">
+    <img src="fotos/11.jpg" alt="Identificadores de mascotas"><img src="fotos/12.jpg" alt="Remeras estampadas">
+    <img src="fotos/18.jpg" alt="Lona con foto para cumpleaños"><img src="fotos/17.jpg" alt="Cuadro de firmas con foto">
+  </div>
+</div></header>
+<div class="stripe"></div>
+
+<style>
+#servicios{padding-block:44px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc div{border-radius:20px;padding:22px 16px;text-align:center;font:600 19px/1.2 Fredoka,sans-serif;color:#1d1a1f}
+.svc svg{width:56px;height:56px;display:block;margin:0 auto 12px;fill:none;stroke:#1d1a1f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc div:nth-child(1){background:#fbd0dd}.svc div:nth-child(2){background:#ffe8a6}.svc div:nth-child(3){background:#bfeee6}.svc div:nth-child(4){background:#e3d4f3}
+@media(max-width:760px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="servicios" class="wrap"><div class="svc">
+  <div><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8M12 16v5M15 6l-5 6-1 2 2-1 5-6"/></svg>Diseños personalizados</div>
+  <div><svg viewBox="0 0 24 24"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c0 2-1.5 3-4 3S8 5 8 3Z"/></svg>Sublimación en diferentes objetos</div>
+  <div><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h3l2-2h4l2 2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="4"/></svg>Fotografía de eventos</div>
+  <div><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9C9 9 7 4 9 3.5S12 6 12 9Zm0 0c3 0 5-5 3-5.5S12 6 12 9Z"/></svg>Productos personalizados</div>
+</div></section>
+
+<style>
+#catalogo{padding-block:48px}
+#catalogo h2{font-size:clamp(32px,4vw,44px)}
+.sub{color:var(--soft);margin:8px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Nunito,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f3f3f3}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .cat{font-size:13px;font-weight:700;color:var(--teal)}
+.card h3{font-size:20px}
+.card p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.card .price{font-weight:700;color:var(--pink);font-size:15px}
+.card .btn{justify-content:center;margin-top:6px;font-size:15px}
+.card .price{font:600 22px Fredoka,sans-serif;color:var(--ink)}.card .price.q{font-size:17px;color:var(--pink)}
+.card .im{position:relative}.card .st{position:absolute;left:10px;top:10px;background:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.card.off img{filter:grayscale(1);opacity:.55}
+.opt{display:flex;gap:8px}.opt select{flex:1}
+.in,.opt select{width:100%;min-height:44px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:8px 12px;font:600 16px Nunito,sans-serif}
+.in:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+select.bad{border-color:var(--pink)}
+#buscar{max-width:420px;margin-bottom:14px}
+.add{background:var(--teal);cursor:pointer;font-family:Nunito,sans-serif}.add:disabled{background:#c9c3cd;cursor:not-allowed}
+</style>
+<main id="catalogo" class="wrap">
+  <h2>Catálogo</h2>
+  <p class="sub">Agregá lo que te guste al carrito y mandanos el pedido por WhatsApp.</p>
+  <input id="buscar" class="in" type="search" placeholder="Buscar un producto" aria-label="Buscar un producto" autocomplete="off">
+  <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+  <div class="grid" id="grid" aria-live="polite"><p>Cargando productos…</p></div>
+  <noscript><p><b>Para ver los productos, abrí esta página en el navegador.</b></p></noscript>
+</main>
+
+<style>
+footer{background:var(--teal);color:#fff;padding-block:44px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+footer h2{font-size:clamp(28px,4vw,40px)}
+footer p{margin:8px 0 0;font-size:18px}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.soc a,.soc span{background:rgba(255,255,255,.18);padding:8px 16px;border-radius:999px;font-weight:700;text-decoration:none}
+footer small{display:block;margin-top:28px;opacity:.85}
+</style>
+<div class="stripe"></div>
+<footer id="contacto"><div class="wrap">
+  <div>
+    <h2>¿Tenés una idea? Hablemos.</h2>
+    <p>WhatsApp: 098 762 649</p>
+    <p>Rosario · Isabelino Arocena 95</p>
+    <div class="soc"><a href="https://www.instagram.com/clickdyf/" target="_blank" rel="noopener">Instagram @clickdyf</a><a href="https://www.facebook.com/ClickDyF" target="_blank" rel="noopener">Facebook Click Diseño y Fotografía</a></div>
+  </div>
+  <a class="btn" href="https://wa.me/59898762649" data-wa="Hola! Quiero hacer una consulta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Abrir WhatsApp</a>
+</div>
+<div class="wrap"><small>Click Diseño y Fotografía · Rosario, Uruguay</small></div>
+</footer>
+
+<style>
+html{scroll-padding-top:72px}
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(460px,100%);height:100dvh;max-height:none;max-width:none;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(34,26,38,.5)}
+#cart form{display:flex;flex-direction:column;height:100%}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.top h2{font-size:26px}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:#f5f1f6;font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.mid{flex:1;overflow-y:auto;padding:4px 20px 20px}
+.li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.li img{width:72px;height:72px;object-fit:cover;border-radius:12px;grid-row:span 2}
+.li h3{font-size:17px}.li small{color:var(--soft);display:block;font-size:14px}
+.li>b{text-align:right}
+.qty{display:flex;align-items:center;gap:4px;grid-column:2/4}
+.qty button{width:44px;height:44px;border:2px solid var(--line);border-radius:12px;background:#fff;font:700 20px Nunito,sans-serif;cursor:pointer;color:var(--ink)}
+.qty button:disabled{opacity:.35;cursor:not-allowed}
+.qty output{min-width:36px;text-align:center;font-weight:700}
+.qty .del{width:auto;padding:0 10px;border:0;font-size:14px;margin-left:auto;text-decoration:underline;color:var(--soft)}
+.li .in{grid-column:1/4;margin-top:6px}
+.f{display:grid;gap:6px;margin-top:16px}.f label{font-weight:700}
+.end{border-top:1px solid var(--line);padding:14px 20px 18px;background:#fff}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font:600 24px Fredoka,sans-serif}
+.end p{margin:4px 0 12px;color:var(--soft);font-size:14px}
+.end .btn{width:100%;justify-content:center}
+#err{color:#b3204d;font-weight:700}
+.empty{text-align:center;padding:60px 0;color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;z-index:9;max-width:90vw;text-align:center}
+</style>
+<dialog id="cart" aria-labelledby="ct"><form method="dialog" novalidate>
+  <div class="top"><h2 id="ct">Tu pedido</h2><button class="x" type="button" id="close" aria-label="Cerrar">×</button></div>
+  <div class="mid"><div id="lines"></div>
+    <div id="datos">
+      <div class="f"><label for="nombre">Tu nombre</label><input class="in" id="nombre" autocomplete="name"></div>
+      <div class="f"><label for="entrega">Entrega</label><select class="in" id="entrega"><option>Retiro en Rosario</option><option>Envío a coordinar</option></select></div>
+      <div class="f"><label for="coment">Comentario (opcional)</label><textarea class="in" id="coment" rows="2" placeholder="Fecha que lo necesitás, idea del diseño…"></textarea></div>
+    </div></div>
+  <div class="end" id="end"><div class="tot"><span>Total</span><span id="total"></span></div>
+    <p id="tnote"></p><p id="err" role="alert" hidden></p>
+    <a class="btn" id="send" target="_blank" rel="noopener" href="#">Enviar pedido por WhatsApp</a></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="text/plain" id="ejemplo">
+Código,Producto,Categorías,Descripción,Precio,Stock,Mínimo,Talles,Colores,Foto,Mostrar
+P01,Identificador de mascotas,Personalizados,"De metal, medidas aproximadas: 4 x 2,5 cm.",250,,,,,11.jpg,Sí
+P02,Remeras,"Personalizados, Ropa","De niño, adulto, de algodón, deportivas y mezcla de telas.",590,,,"S, M, L, XL","Blanco, Negro",12.jpg,Sí
+P03,Llaveros de cinta,Personalizados,"Cinta blanca de 15 cm, estampados a color. Mínimo 10 unidades.",60,,10,,,13.jpg,Sí
+P04,Diplomas,Papelería,"Tamaño A5 o A4, diseño incluido.",80,,,"A5, A4",,14.jpg,Sí
+P05,Invitaciones,Papelería,"Tarjetas para cumpleaños, impresas o digitales.",,,,,,15.jpg,Sí
+P06,Stickers troquelados,Papelería,Por plancha tamaño A4.,180,,,,,16.jpg,Sí
+P07,Cuadro de firmas,Fotografía,Con foto 30x45.,1890,2,,,"Blanco, Marrón",17.jpg,Sí
+P08,Lona,Fotografía,Lonas con fotos para cumpleaños.,,,,,,18.jpg,Sí
+P09,Campera Neopreno Hombre,Ropa,"Campera premium de neopreno forrada en micropolar. Ideal para uniformes, merchandising o uso personal.",2490,5,,"S, M, L, XL",,01.jpg,Sí
+P10,Campera Neopreno Dama,Ropa,"Campera premium de neopreno forrada en micropolar. Ideal para uniformes, merchandising o uso personal.",2490,5,,"S, M, L, XL",,02.jpg,Sí
+P11,Babucha dama felpa,Ropa,,1290,8,,"S, M, L, XL",,03.jpg,Sí
+P12,Canguro de felpa unisex,Ropa,,1490,8,,"S, M, L, XL",,04.jpg,Sí
+P13,Campera felpa hombre,Ropa,,1690,3,,"S, M, L, XL",,05.jpg,Sí
+P14,Buzo clásico hombre,Ropa,,1290,8,,"S, M, L, XL",,06.jpg,Sí
+P15,Canguro unisex sin felpa,Ropa,,1290,0,,"S, M, L, XL",,07.jpg,Sí
+P16,Canguro dama felpa,Ropa,,1490,8,,"S, M, L, XL",,08.jpg,Sí
+P17,Campera felpa de dama,Ropa,Del S al XXXL.,1690,6,,"S, M, L, XL, XXL, XXXL",,09.jpg,Sí
+P18,Buzo clásico dama,Ropa,De felpa.,1290,8,,"S, M, L, XL",,10.jpg,Sí
+</script>
+<script src="config.js"></script>
+<script>
+{
+const C=window.CLICK||{},$=i=>document.getElementById(i),TEL=String(C.whatsapp||'59898762649').replace(/\D/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const money=n=>'$ '+n.toLocaleString('es-UY',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const wa=t=>`https://wa.me/${TEL}?text=${encodeURIComponent(t)}`;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('click.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('click.'+k,JSON.stringify(v))}catch{}}};
+$('test').hidden=!C.prueba;
+document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
+
+// Lee "1.200", "1,200", "$ 1.200,50" o "1200"
+function num(s){s=String(s??'').replace(/[^\d.,]/g,'');if(!/\d/.test(s))return null;
+  const i=Math.max(s.lastIndexOf('.'),s.lastIndexOf(','));
+  if(i>=0){const dec=s.slice(i+1),both=s.includes('.')&&s.includes(',');s=(dec.length===3&&!both)?s.replace(/[.,]/g,''):s.slice(0,i).replace(/[.,]/g,'')+'.'+dec}
+  return Number(s)}
+function csv(t){const R=[];let r=[],v='',q=false;t=t.replace(/^\uFEFF/,'');
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=c}
+    else if(c==='"')q=true;else if(c===','){r.push(v);v=''}
+    else if(c==='\n'){r.push(v);R.push(r);r=[];v=''}else if(c!=='\r')v+=c}
+  if(v||r.length){r.push(v);R.push(r)}return R}
+const list=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+function foto(f){f=String(f||'').trim();const d=f.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]+)/);
+  if(d)return 'https://lh3.googleusercontent.com/d/'+d[1]+'=w800';
+  if(/^https:\/\//i.test(f))return f;return f?'fotos/'+encodeURIComponent(f):'logo.png'}
+function parse(t){const R=csv(t),h=(R.shift()||[]).map(norm);if(!h.includes('producto')||!h.includes('precio'))throw Error('formato');
+  const seen=new Set();
+  return R.map(r=>{const g=k=>(r[h.indexOf(k)]||'').trim();const s=num(g('stock')),p=num(g('precio'));
+    return {id:g('codigo')||g('producto'),n:g('producto'),c:list(g('categorias')),d:g('descripcion'),p:p||null,s:s===null?Infinity:Math.floor(s),
+      m:Math.max(1,num(g('minimo'))||1),t:list(g('talles')),o:list(g('colores')),f:foto(g('foto')),v:norm(g('mostrar'))!=='no'}})
+   .filter(p=>p.n&&p.v&&!seen.has(p.id)&&seen.add(p.id))}
+function link(u){if(/script\.google\.com\/macros/.test(u))return u.split('?')[0]+'?datos=1';const m=u.match(/spreadsheets\/d\/(?!e\/)([\w-]+)/);if(m)return `https://docs.google.com/spreadsheets/d/${m[1]}/export?format=csv`;
+  if(/\/pubhtml/.test(u))u=u.replace(/\/pubhtml.*/,'/pub?output=csv');return u}
+
+let P=[],cur='Todos',cart=store.get('cart',[]);if(!Array.isArray(cart))cart=[];
+const prod=id=>P.find(p=>p.id===id);
+const inCart=id=>cart.reduce((a,l)=>a+(l.id===id?l.q:0),0);
+const agotado=p=>p.s<p.m;
+
+function draw(){
+  const cats=['Todos',...new Set(P.flatMap(p=>p.c))];if(!cats.includes(cur))cur='Todos';
+  $('chips').innerHTML=cats.map(c=>`<button type="button" class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  const q=norm($('buscar').value),L=P.filter(p=>(cur==='Todos'||p.c.includes(cur))&&(!q||norm(p.n+' '+p.d+' '+p.c).includes(q)));
+  const sel=(k,name,a)=>a.length?`<select data-k="${k}" aria-label="${name}"><option value="">${name}</option>${a.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:'';
+  $('grid').innerHTML=L.map(p=>{const off=agotado(p),st=off?'Sin stock':p.s<=3?(p.s===1?'Queda 1':'Quedan '+p.s):'';
+    return `<article class="card${off?' off':''}" data-id="${esc(p.id)}"><div class="im"><img loading="lazy" src="${esc(p.f)}" alt="${esc(p.n)}">${st?`<span class="st">${st}</span>`:''}</div><div class="body">
+    <span class="cat">${esc(p.c.join(' · '))}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
+    <span class="price${p.p?'':' q'}">${p.p?money(p.p):'Consultar precio'}</span>
+    ${off||!(p.t.length+p.o.length)?'':`<div class="opt">${sel('t',p.t.some(x=>/^A\d$/.test(x))?'Tamaño':'Talle',p.t)}${sel('o','Color',p.o)}</div>`}
+    <button type="button" class="btn add" ${off?'disabled':''}>${off?'Sin stock':'Agregar al carrito'}</button></div></article>`}).join('')||'<p>No encontramos productos con esa búsqueda.</p>';
+}
+let tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)}
+function save(){store.set('cart',cart);$('count').textContent=cart.reduce((a,l)=>a+l.q,0)}
+function totals(){let t=0,ask=0;for(const l of cart){const p=prod(l.id);if(p.p)t+=p.p*l.q;else ask++}return{t,ask}}
+function totalTxt(){const{t,ask}=totals();return t?money(t)+(ask?' + a consultar':''):'A consultar'}
+function drawCart(){
+  $('lines').innerHTML=cart.map((l,i)=>{const p=prod(l.id);return `<div class="li" data-i="${i}"><img src="${esc(p.f)}" alt=""><div><h3>${esc(p.n)}</h3><small>${esc([l.t,l.o].filter(Boolean).join(' · '))}</small><small>${p.p?money(p.p)+' c/u':'Precio a consultar'}${p.m>1?' · mínimo '+p.m:''}</small></div><b>${p.p?money(p.p*l.q):''}</b>
+    <div class="qty"><button type="button" data-a="-" aria-label="Menos" ${l.q<=p.m?'disabled':''}>−</button><output>${l.q}</output><button type="button" data-a="+" aria-label="Más" ${inCart(l.id)>=p.s?'disabled':''}>+</button><button type="button" class="del" data-a="x">Quitar</button></div>
+    <input class="in" id="nota${i}" placeholder="Nombre, texto o idea para personalizar" aria-label="Personalización de ${esc(p.n)}" value="${esc(l.x||'')}"></div>`}).join('')||'<p class="empty">Tu carrito está vacío.<br>Agregá productos del catálogo.</p>';
+  $('datos').hidden=$('end').hidden=!cart.length;$('total').textContent=totalTxt();
+  $('tnote').textContent=totals().ask?'Los productos sin precio te los cotizamos por WhatsApp.':'El pago y la entrega se coordinan por WhatsApp.';
+  save();msg()}
+let nro='';
+function msg(){
+  if(!cart.length)return;const d=new Date(),z=n=>String(n).padStart(2,'0');nro=nro||z(d.getDate())+z(d.getMonth()+1)+'-'+z(d.getHours())+z(d.getMinutes());
+  const L=cart.map((l,i)=>{const p=prod(l.id);return `${i+1}) ${l.q} x ${p.n}${p.p?` = ${money(p.p*l.q)}`:' (precio a consultar)'}`+[l.t&&(/^A\d$/.test(l.t)?'Tamaño: ':'Talle: ')+l.t,l.o&&'Color: '+l.o,l.x&&'Personalizar: '+l.x].filter(Boolean).map(s=>'\n   '+s).join('')});
+  $('send').href=wa(`*Pedido Click ${nro}*\n\n${L.join('\n')}\n\n*Total: ${totalTxt()}*\n\nNombre: ${$('nombre').value.trim()}\nEntrega: ${$('entrega').value}`+($('coment').value.trim()?`\nComentario: ${$('coment').value.trim()}`:''))}
+
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(b){cur=b.dataset.c;draw()}};
+$('buscar').oninput=draw;
+$('grid').onclick=e=>{const b=e.target.closest('.add');if(!b)return;const c=b.closest('.card'),p=prod(c.dataset.id),v={};
+  for(const s of c.querySelectorAll('select')){s.classList.toggle('bad',!s.value);if(!s.value){s.focus();return toast('Elegí '+s.getAttribute('aria-label').toLowerCase())}v[s.dataset.k]=s.value}
+  const l=cart.find(l=>l.id===p.id&&(l.t||'')===(v.t||'')&&(l.o||'')===(v.o||'')&&!l.x),q=l?1:p.m;
+  if(inCart(p.id)+q>p.s)return toast('No hay más stock de este producto');
+  if(l)l.q++;else cart.push({id:p.id,t:v.t||'',o:v.o||'',q,x:''});save();toast('Agregado: '+p.n)};
+$('grid').onchange=e=>e.target.classList.remove('bad');
+$('lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.closest('.li').dataset.i,a=b.dataset.a;
+  if(a==='x')cart.splice(i,1);else cart[i].q+=a==='+'?1:-1;drawCart()};
+$('lines').oninput=e=>{cart[+e.target.closest('.li').dataset.i].x=e.target.value;save();msg()};
+$('open').onclick=()=>{nro='';drawCart();$('err').hidden=true;$('cart').showModal()};
+$('close').onclick=()=>$('cart').close();
+$('cart').onclick=e=>{if(e.target===$('cart'))$('cart').close()};
+$('cart').querySelector('form').onsubmit=e=>e.preventDefault();
+for(const k of['nombre','entrega','coment']){const v=store.get(k,'');if(v)$(k).value=v;$(k).addEventListener('input',()=>{store.set(k,$(k).value);$('err').hidden=true;msg()})}
+$('send').onclick=e=>{if(!$('nombre').value.trim()){e.preventDefault();$('err').textContent='Escribí tu nombre para enviar el pedido.';$('err').hidden=false;$('nombre').focus()}
+  else $('tnote').textContent='Se abre WhatsApp con el pedido escrito: tocá Enviar ahí para que nos llegue.'};
+
+function use(t){P=parse(t);
+  cart=cart.filter(l=>{const p=l&&prod(l.id);return p&&!agotado(p)&&(!l.t||p.t.includes(l.t))&&(!l.o||p.o.includes(l.o))});
+  const left={};cart=cart.filter(l=>{const p=prod(l.id),r=left[l.id]??p.s;l.q=Math.min(Math.max(p.m,Math.floor(l.q)||p.m),r);if(l.q<p.m)return false;left[l.id]=r-l.q;return true});
+  save();draw()}
+(async()=>{
+  const u=(C.panel||C.planilla||'').trim();
+  try{if(!u)return use($('ejemplo').textContent.trim());const c0=store.get('csv',null);let old='';if(c0&&c0.u===u)try{use(c0.t);old=c0.t}catch{}
+    const r=await fetch(link(u),{cache:'no-store'});if(!r.ok)throw Error(r.status);const t=await r.text();if(t!==old)use(t);if(u)store.set('csv',{u,t})}
+  catch(e){if(P.length)return;$('grid').innerHTML='<p>No pudimos cargar los productos. Probá de nuevo en un rato o escribinos por WhatsApp.</p>'}
+})();
+}
+</script>
+
+</body>
+</html>
