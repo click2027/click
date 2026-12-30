@@ -5,8 +5,8 @@ window.CLICK = {
 
   // WhatsApp que recibe los pedidos, con 598 y sin el 0.
   // En prueba va el de Nicolás. El de Click es 59898762649.
-  whatsapp: "59895015450",
+  whatsapp: "59898762649",
 
   // true = muestra el cartel de "página de prueba". Al publicarla de verdad: false
-  prueba: true
+  prueba: false
 };
